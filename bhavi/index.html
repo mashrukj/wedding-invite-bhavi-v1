@@ -13,7 +13,7 @@
 <link rel="icon" href="img/ganesh.webp" type="image/webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Pinyon+Script&family=Tenor+Sans&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Pinyon+Script&family=Tenor+Sans&family=Tiro+Devanagari+Hindi:ital@0;1&family=Noto+Serif+Gujarati:wght@400;500&display=swap" rel="stylesheet">
 
 <style>
 /* ── Kush & Bhavi ──────────────────────────────────────────────────────
@@ -31,7 +31,7 @@
   --script:"Pinyon Script","Snell Roundhand","Apple Chancery",cursive;
   --serif:"Cormorant Garamond","Iowan Old Style",Georgia,serif;
   --label:"Tenor Sans","Optima","Gill Sans",sans-serif;
-  --deva:"Tiro Devanagari Hindi","Nirmala UI",serif;
+  --deva:"Tiro Devanagari Hindi","Noto Serif Gujarati","Nirmala UI",serif;
   --gutter:clamp(26px,6vw,70px);
   --rod:15px;
   --torn:polygon(0% 2.2%,6% .5%,13% 2%,21% .4%,29% 2.3%,37% .7%,46% 2.1%,55% .4%,64% 2.4%,73% .8%,82% 2%,91% .5%,100% 1.9%,100% 98%,92% 99.5%,84% 97.7%,75% 99.6%,66% 97.6%,57% 99.3%,48% 97.8%,39% 99.5%,30% 97.5%,21% 99.4%,12% 97.9%,5% 99.3%,0% 97.6%);
@@ -205,6 +205,8 @@ html.intro.open .inv > *:nth-child(8){transition-delay:1.54s}
   font-family:var(--deva); color:var(--maroon); margin:0 0 .9em;
   font-size:clamp(.9rem,2.4vw,1.06rem); letter-spacing:.06em;
 }
+/* a second invocation sits close under the first */
+.deva + .deva{margin-top:-.55em}
 .inv-names{
   font-family:var(--script); color:var(--maroon); margin:0;
   font-size:clamp(2.1rem,8vw,3.3rem); line-height:1;
@@ -671,7 +673,8 @@ footer p{
         <div class="inv">
           <img class="g-mark only-light" src="img/ganesh.webp" alt="Shri Ganesh">
           <img class="g-mark only-dark" src="img/ganesh-dark.webp" alt="" aria-hidden="true">
-          <p class="deva">॥ श्री गणेशाय नमः ॥</p>
+          <p class="deva" lang="gu">॥ શ્રી ગણેશાય નમઃ ॥</p>
+          <p class="deva" lang="gu">॥ શ્રી શંખેશ્વર પાર્શ્વનાથાય નમઃ ॥</p>
           <p class="inv-line">Together with our families, we ask you<br>to join us as we begin our life together.</p>
           <div class="inv-pair">
             <p class="inv-names">Bhavi Shah</p>
