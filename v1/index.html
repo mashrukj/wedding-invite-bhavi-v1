@@ -281,6 +281,24 @@ html.intro:not(.open) .cta{opacity:.55; pointer-events:auto; animation:breathe 2
   position:fixed; inset:0; z-index:205; pointer-events:none;
 }
 
+/* ── music: starts with the tap that opens the scroll ──────── */
+.music{
+  position:fixed; right:max(14px,env(safe-area-inset-right)); bottom:max(14px,env(safe-area-inset-bottom));
+  z-index:206; width:44px; height:44px; border-radius:50%; padding:0; cursor:pointer;
+  display:grid; place-items:center;
+  color:var(--gold); background:color-mix(in srgb, var(--sheet) 92%, transparent);
+  border:1px solid color-mix(in srgb, var(--gold) 55%, transparent);
+  box-shadow:0 3px 10px rgba(0,0,0,.25);
+  opacity:0; pointer-events:none; transition:opacity .6s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+html:not(.intro) .music, html.open .music{opacity:1; pointer-events:auto}
+.music svg{width:20px; height:20px; display:block}
+.music .m-off{display:none}
+.music[aria-pressed="false"] .m-on{display:none}
+.music[aria-pressed="false"] .m-off{display:block}
+.music:focus-visible{outline:1px solid var(--gold); outline-offset:3px}
+
 /* ── nav ─────────────────────────────────────────────────────── */
 .nav{
   position:sticky; top:0; z-index:40;
@@ -869,6 +887,41 @@ footer p{
   </div>
 </div>
 
+<audio id="bgm" src="audio/music.mp3" loop preload="none"></audio>
+<button class="music" id="musicBtn" type="button" aria-pressed="false" aria-label="Background music">
+  <svg class="m-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
+  <svg class="m-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path d="M3 3l18 18"/></svg>
+</button>
+
+<script>
+/* Background music. Browsers only allow sound after a tap, so it starts with
+   the tap that opens the scroll, fades in, and pauses while the tab is hidden. */
+var music=(function(){
+  var a=document.getElementById('bgm'), btn=document.getElementById('musicBtn');
+  if(!a||!btn) return {start:function(){}};
+  var want=false, fadeT=null, VOL=.55;
+  function show(){ btn.setAttribute('aria-pressed', a.paused ? 'false' : 'true'); }
+  function fadeIn(){
+    clearInterval(fadeT); a.volume=0;
+    fadeT=setInterval(function(){ a.volume=Math.min(VOL,a.volume+.03); if(a.volume>=VOL) clearInterval(fadeT); },120);
+  }
+  function play(){
+    want=true;
+    var p=a.play(); fadeIn();
+    if(p&&p.catch) p.catch(function(){ want=false; show(); });
+  }
+  a.addEventListener('play',show); a.addEventListener('pause',show);
+  btn.addEventListener('click',function(e){
+    e.stopPropagation();
+    if(a.paused) play(); else { want=false; a.pause(); }
+  });
+  document.addEventListener('visibilitychange',function(){
+    if(document.hidden) a.pause(); else if(want) a.play().catch(function(){});
+  });
+  return {start:play};
+})();
+</script>
+
 <script>
 /* The scroll. It is the page: rolled shut on load, opened on a tap, then
    widened and let go so the rest of the sheet carries on below. */
@@ -902,6 +955,7 @@ footer p{
   function open(){
     if(opened||settled) return; opened=true;
     html.classList.add('open');
+    music.start();
     if (typeof petalRain === 'function') petalRain(9000);
     var want = gate.offsetHeight, room = window.innerHeight - 30 - 14;
     if (want > room){ want = room; body.style.overflowY = 'auto'; }
