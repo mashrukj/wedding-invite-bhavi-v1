@@ -545,6 +545,13 @@ footer p{
 /* Our story — the three pieces drift as the section passes */
 .j-amd,.j-chi{transform:translate3d(0,var(--dy,0px),0)}
 .j-flight img{transform:translate3d(var(--px,0px),var(--py,0px),0)}
+@media(max-width:700px){
+  /* stacked, so any up-and-down drift carries the plane into Ahmedabad:
+     on phones the skylines hold still and the plane only drifts sideways */
+  .j-amd,.j-chi{transform:none}
+  .j-flight{margin-top:16px}
+  .j-flight img{transform:translate3d(var(--px,0px),0,0)}
+}
 
 
 /* event actions — map link and calendar sit on one line */
